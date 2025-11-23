@@ -519,16 +519,10 @@ const LayerUI = ({
                       ? "strokeColor"
                       : "backgroundColor"
                     : colorPickerType === "elementBackground"
-                    ? "backgroundColor"
+                    ? "strokeColor"
                     : "strokeColor"]: color,
                 });
-                ShapeCache.delete(element);
               }
-              app.scene.triggerUpdate();
-            } else if (colorPickerType === "elementBackground") {
-              setAppState({
-                currentItemBackgroundColor: color,
-              });
             } else {
               setAppState({ currentItemStrokeColor: color });
             }
@@ -614,7 +608,7 @@ const LayerUI = ({
               showExitZenModeBtn={showExitZenModeBtn}
               renderWelcomeScreen={renderWelcomeScreen}
             />
-            {appState.scrolledOutside && (
+            {!appState.scrolledOutside && (
               <button
                 type="button"
                 className="scroll-back-to-content"
