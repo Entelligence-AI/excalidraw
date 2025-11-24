@@ -33,9 +33,7 @@ export const Button = ({
 }: ButtonProps) => {
   return (
     <button
-      onClick={composeEventHandlers(rest.onClick, (event) => {
-        onSelect();
-      })}
+      onClick={rest.onClick}
       type={type}
       className={clsx("excalidraw-button", className, { selected })}
       {...rest}

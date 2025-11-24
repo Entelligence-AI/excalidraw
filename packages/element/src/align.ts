@@ -74,7 +74,7 @@ const calculateTranslation = (
   return {
     ...noTranslation,
     [axis]:
-      (selectionBoundingBox[min] + selectionBoundingBox[max]) / 2 -
+      selectionBoundingBox[min] + selectionBoundingBox[max] -
       (groupBoundingBox[min] + groupBoundingBox[max]) / 2,
   };
 };
